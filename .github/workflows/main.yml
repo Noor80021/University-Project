@@ -1,0 +1,9 @@
+name: University Testing System
+on: [push] # يشتغل الإجراء آلياً عند كل رفع كود
+jobs:
+  build:
+    runs-on: ubuntu-latest # يفتح كمبيوتر وهمي
+    steps:
+    - uses: actions/checkout@v3 # يسحب كود مشروعك
+    - name: Run College Test
+      run: php tests/test_college.php # يشغل ملف الاختبار الذي عملناه
