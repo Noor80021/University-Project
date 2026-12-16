@@ -1,9 +1,13 @@
 name: University Testing System
-on: [push] # يشتغل الإجراء آلياً عند كل رفع كود
+on: [push]
+
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: ubuntu-latest # يفتح كمبيوتر وهمي
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3 # يسحب كود مشروعك
-    - name: Run College Test
-      run: php tests/test_college.php # يشغل ملف الاختبار الذي عملناه
+      - uses: actions/checkout@v3
+      - name: Run College Test
+        run: php tests/test_college.php
